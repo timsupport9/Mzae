@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   ExpertHub 2.0 — Comprehensive Design System & Tailwind v4 Theme Tokens
+   Palette Discipline: 60% Neutral Canvas · 30% Structural Surfaces · 10% Accent
+   Typography: Plus Jakarta Sans (Display) · DM Sans (Body) · JetBrains Mono
+   ============================================================================ */
+
+@layer base {
+  :root {
+    --eh-canvas: #f8fafc;
+    --eh-surface: #ffffff;
+    --eh-surface-subtle: #f1f5f9;
+    --eh-border: #e2e8f0;
+    --eh-border-strong: #cbd5e1;
+    --eh-text: #0f172a;
+    --eh-text-secondary: #334155;
+    --eh-text-muted: #64748b;
+
+    --brand: #0f4c81;
+    --eh-primary: #0f4c81;
+    --eh-primary-hover: #0a365c;
+    --eh-primary-fg: #ffffff;
+    --accent: #0d9488;
+    --eh-accent: #0d9488;
+    --eh-accent-hover: #0f766e;
+
+    --eh-success: #16a34a;
+    --eh-warning: #d97706;
+    --eh-danger: #dc2626;
+
+    --eh-radius-sm: 8px;
+    --eh-radius-md: 12px;
+    --eh-radius-lg: 16px;
+    --eh-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --eh-shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+    --eh-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .dark {
+    --eh-canvas: #020617;
+    --eh-surface: #0f172a;
+    --eh-surface-subtle: #1e293b;
+    --eh-border: #1e293b;
+    --eh-border-strong: #334155;
+    --eh-text: #f8fafc;
+    --eh-text-secondary: #cbd5e1;
+    --eh-text-muted: #94a3b8;
+
+    --brand: #38bdf8;
+    --eh-primary: #38bdf8;
+    --eh-primary-hover: #0ea5e9;
+    --eh-primary-fg: #020617;
+    --accent: #2dd4bf;
+    --eh-accent: #2dd4bf;
+    --eh-accent-hover: #14b8a6;
+
+    --eh-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --eh-shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--eh-canvas);
+    color: var(--eh-text);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono, code, pre {
+    font-family: var(--font-mono);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--eh-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .eh-surface-card {
+    background-color: var(--eh-surface);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-md);
+    box-shadow: var(--eh-shadow-sm);
+    transition: border-color 180ms var(--eh-ease), transform 180ms var(--eh-ease);
+  }
+
+  .eh-surface-interactive:hover {
+    border-color: var(--eh-border-strong);
+    transform: translateY(-1px);
+  }
+
+  .eh-btn-primary {
+    background-color: var(--eh-primary);
+    color: var(--eh-primary-fg);
+    border-radius: var(--eh-radius-sm);
+    font-weight: 600;
+    transition: opacity 150ms var(--eh-ease), transform 150ms var(--eh-ease);
+  }
+
+  .eh-btn-primary:hover:not(:disabled) {
+    opacity: 0.94;
+  }
+
+  .eh-btn-primary:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .eh-segmented-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background-color: var(--eh-surface-subtle);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-sm);
+  }
+
+  .eh-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--eh-surface-subtle);
+    overflow: hidden;
+  }
+
+  .eh-progress-fill {
+    height: 100%;
+    border-radius: 9999px;
+    background-color: var(--eh-accent);
+    transition: width 240ms var(--eh-ease);
+  }
+
+  .eh-flashcard-stage {
+    background-color: var(--eh-surface-subtle);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-md);
+    padding: 24px;
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 180ms var(--eh-ease), border-color 180ms var(--eh-ease);
+  }
+}
+
+/* Accessibility Accommodations wired dynamically from Learner Study Hub */
+html.eh-readable-mode body,
+html.eh-readable-mode p,
+html.eh-readable-mode textarea,
+html.eh-readable-mode li {
+  line-height: 1.85;
+  letter-spacing: 0.035em;
+  word-spacing: 0.12em;
+}
+
+html.eh-high-contrast {
+  --eh-border: #94a3b8;
+  --eh-text-muted: #334155;
+}
+
+html.dark.eh-high-contrast {
+  --eh-border: #64748b;
+  --eh-text-muted: #e2e8f0;
+}
+
+/* Tabular Figures Discipline */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Subtle Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--eh-border-strong);
+  border-radius: 9999px;
+}
+
+/* Print Layout for Certificates & Consultation Decision Dossiers */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

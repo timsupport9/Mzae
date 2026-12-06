@@ -1,0 +1,6 @@
+{
+  "name": "ExpertHub",
+  "description": "Unified E-School, 1-on-1 Expert Consultations, and Corporate Training Platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

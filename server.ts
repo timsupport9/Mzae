@@ -1,3 +1,4 @@
+
 import 'dotenv/config';
 import express from 'express';
 import fs from 'node:fs';
@@ -5,10 +6,11 @@ import http from 'node:http';
 import path from 'node:path';
 import type { ViteDevServer } from 'vite';
 import { getDB } from './server/store.ts';
-import { createApiRouter } from './server/routes/index.ts';
+import { createApiRouter } from './server/routes.ts';
 
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
+
 
 function ensureRuntimeDirs() {
   const dataDir = path.resolve(process.cwd(), 'data');

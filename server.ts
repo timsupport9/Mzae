@@ -107,7 +107,7 @@ async function startServer() {
       console.error(
         '[ExpertHub] dist/ not found. Run "npm run build" before starting in production.'
       );
-      app.get('/{*splat}', (_req, res) => {
+      app.get('*', (_req, res) => {
         res
           .status(503)
           .type('html')
@@ -123,7 +123,7 @@ async function startServer() {
       app.use(express.static(distDir, { maxAge: '1h', index: false }));
 
       // SPA fallback — all non-API routes serve index.html
-      app.get('/{*splat}', (req, res, next) => {
+      app.get('*', (req, res, next) => {
         if (req.path.startsWith('/api')) return next();
         const indexPath = path.join(distDir, 'index.html');
         if (!fs.existsSync(indexPath)) {
